@@ -1,5 +1,5 @@
 // Service Worker: hält alle App Dateien offline bereit
-const VERSION = 'gymbuddy-v1.32.1';
+const VERSION = 'gymbuddy-v1.32.5';
 const ASSETS = [
   "./",
   "./index.html",
@@ -11,8 +11,10 @@ const ASSETS = [
   "./icons/icon-maskable-512.png"
 ];
 
+// cache: 'reload' holt die Dateien wirklich neu. GitHub Pages erlaubt 10 Minuten Zwischenspeichern (max-age=600);
+// ohne diese Angabe landete kurz nach dem Hochladen die alte index.html im Speicher der neuen Version (bis 1.32.4)
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(VERSION).then((c) => c.addAll(ASSETS)));
+  e.waitUntil(caches.open(VERSION).then((c) => c.addAll(ASSETS.map((u) => new Request(u, { cache: 'reload' })))));
 });
 
 self.addEventListener('activate', (e) => {
