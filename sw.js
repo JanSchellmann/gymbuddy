@@ -1,5 +1,5 @@
 // Service Worker: hält alle App Dateien offline bereit
-const VERSION = 'gymbuddy-v2.2.1';
+const VERSION = 'gymbuddy-v2.3.0';
 const ASSETS = [
   "./",
   "./index.html",
